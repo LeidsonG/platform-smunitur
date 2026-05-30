@@ -14,7 +14,7 @@ import { authMiddleware, AuthRequest } from '../middleware/auth';
 
 const router = Router();
 
-const STATUS_NA_ESTEIRA = ['em_analise', 'aguardando_aprovacao', 'em_producao'] as const;
+const STATUS_NA_ESTEIRA = ['aguardando_aprovacao', 'em_producao'] as const;
 
 // GET /api/producao — orçamentos em produção (ordem ASC por updatedAt para
 // que o "mais antigo sem atualização" apareça primeiro = mais urgente).

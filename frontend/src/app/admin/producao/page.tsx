@@ -7,7 +7,7 @@ import api from '@/lib/api';
 import { STATUS_LIST, statusInfo } from '@/lib/orcamentoStatus';
 import { ToastContainer, ToastData, ToastType } from '@/components/admin/Toast';
 
-const STATUS_EM_PRODUCAO = ['em_analise', 'aguardando_aprovacao', 'em_producao'];
+const STATUS_EM_PRODUCAO = ['aguardando_aprovacao', 'em_producao'];
 
 interface OrcProd {
   id: number; numero: number; nomeCliente: string;
