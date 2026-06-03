@@ -5,7 +5,7 @@ Sistema web completo para a empresa **SM Unitur**, especializada em confecção 
 ## Documentação
 
 **Comece aqui:**
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — **setup passo a passo** do ambiente local (Docker + WSL2), fluxo de trabalho e convenções de commit
+- [`DEVELOPMENT.md`](DEVELOPMENT.md) — **setup passo a passo** do ambiente local (Docker + WSL2), fluxo de trabalho e convenções de commit
 
 **Referência técnica:**
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — visão arquitetural, modelo de dados, fluxos
@@ -13,11 +13,10 @@ Sistema web completo para a empresa **SM Unitur**, especializada em confecção 
 
 **Operacional e roadmap:**
 1. [`docs/1-pre-production-checklist.md`](docs/1-pre-production-checklist.md) — itens obrigatórios antes de subir para o cliente
-2. [`docs/2-deploy-oracle.md`](docs/2-deploy-oracle.md) — deploy na Oracle Cloud (VM A1 Flex, ARM)
-3. [`docs/3-deploy-hostinger.md`](docs/3-deploy-hostinger.md) — deploy alternativo na Hostinger VPS (mais barato)
-4. [`docs/4-roadmap.md`](docs/4-roadmap.md) — funcionalidades planejadas para depois da versão atual
+2. [`docs/3-deploy-hostinger.md`](docs/3-deploy-hostinger.md) — deploy na Hostinger VPS (Node + PM2 + MySQL + Nginx, nativo)
+3. [`docs/4-roadmap.md`](docs/4-roadmap.md) — funcionalidades planejadas para depois da versão atual
 
-> **Primeira vez no projeto?** Siga o [`CONTRIBUTING.md`](CONTRIBUTING.md) — cobre desde a instalação do WSL2 até o sistema rodando no browser.
+> **Primeira vez no projeto?** Siga o [`DEVELOPMENT.md`](DEVELOPMENT.md) — cobre desde a instalação do WSL2 até o sistema rodando no browser.
 
 ---
 

@@ -40,7 +40,7 @@ Visão de alto nível para quem precisa entender ou modificar o sistema.
 ```
 
 > **Produção × Desenvolvimento.** O diagrama acima é a **produção** (nativa: Nginx +
-> PM2 + MySQL na VM Ubuntu — ver [`docs/2-deploy-oracle.md`](docs/2-deploy-oracle.md)). Em
+> PM2 + MySQL na VM Ubuntu — ver [`docs/3-deploy-hostinger.md`](docs/3-deploy-hostinger.md)). Em
 > **desenvolvimento**, os três serviços (MySQL 8, backend e frontend) sobem em
 > containers via `docker-compose.yml`, com hot reload e migrations aplicadas no
 > boot — ver [`docs/DOCKER.md`](docs/DOCKER.md). O código é idêntico; muda apenas
@@ -219,7 +219,7 @@ requireNivel(['super_admin'])
 | Logs Nginx | `/var/log/nginx/` | logrotate padrão |
 | SSL | `/etc/letsencrypt/` | renova via `certbot.timer` |
 
-Ver [`docs/2-deploy-oracle.md`](docs/2-deploy-oracle.md) para procedimento completo.
+Ver [`docs/3-deploy-hostinger.md`](docs/3-deploy-hostinger.md) para procedimento completo.
 
 ---
 
