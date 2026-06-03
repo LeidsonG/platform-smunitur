@@ -219,9 +219,18 @@ export default function FormularioOrcamento() {
     setValue('quantidade', String(quantidade));
     setDir(1);
     setStep(s => s + 1);
+    setTimeout(() => {
+      document.getElementById('orcamento')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
   };
 
-  const voltar = () => { setDir(-1); setStep(s => s - 1); };
+  const voltar = () => {
+    setDir(-1);
+    setStep(s => s - 1);
+    setTimeout(() => {
+      document.getElementById('orcamento')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  };
 
   const onSubmit = async (data: FormData) => {
     setEstado('loading');
@@ -299,7 +308,13 @@ export default function FormularioOrcamento() {
                 💬 Confirmar pelo WhatsApp
               </a>
               <button type="button"
-                onClick={() => { setEstado('idle'); setResultado(null); setStep(1); setCatSelecionada(null); setModeloSelecionado(null); setImagemFiles([]); }}
+                onClick={() => {
+                  setEstado('idle'); setResultado(null); setStep(1);
+                  setCatSelecionada(null); setModeloSelecionado(null); setImagemFiles([]);
+                  setTimeout(() => {
+                    document.getElementById('orcamento')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 50);
+                }}
                 className="px-6 py-3 rounded-full font-semibold text-gray-600 border border-gray-200 hover:bg-gray-50">
                 Novo Orçamento
               </button>
