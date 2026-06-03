@@ -113,11 +113,11 @@ export default function Contato() {
           </div>
 
           {/* Mapa */}
-          <Reveal delay={0.1} className="rounded-2xl overflow-hidden border border-gray-100 shadow-md">
+          <Reveal delay={0.1} className="rounded-2xl overflow-hidden border border-gray-100 shadow-md max-w-md mx-auto w-full">
             <iframe
               src={MAPS_EMBED}
               width="100%"
-              height="300"
+              height="130"
               style={{ border: 0, display: 'block' }}
               allowFullScreen
               loading="lazy"
