@@ -6,7 +6,7 @@
  * `admin123` é apenas para desenvolvimento local.
  */
 import { PrismaClient } from '@prisma/client';
-import bcrypt from 'bcryptjs';
+import bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 const BCRYPT_ROUNDS = Number(process.env.BCRYPT_ROUNDS) || 12;
