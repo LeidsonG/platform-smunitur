@@ -2,7 +2,7 @@
  * Rotas de administração (/api/admin)
  * --------------------------------------------------------------------------
  * - GET /dashboard               → todos os admins logados
- * - CRUD /usuarios               → super_admin (admin lê listagem)
+ * - CRUD /usuarios               → super_admin (incl. listagem)
  *
  * Regras de segurança importantes:
  *   - O último super_admin ativo não pode ser despromovido, desativado ou
@@ -95,7 +95,7 @@ router.get('/dashboard', authMiddleware, async (_req: AuthRequest, res: Response
 router.get(
   '/usuarios',
   authMiddleware,
-  requireNivel(['super_admin', 'admin']),
+  requireNivel(['super_admin']),
   async (_req: AuthRequest, res: Response) => {
     const usuarios = await prisma.usuarioAdmin.findMany({
       select: { id: true, nome: true, email: true, nivel: true, ativo: true, createdAt: true },

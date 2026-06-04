@@ -41,11 +41,16 @@ export default function Usuarios() {
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState<Modal>(null);
   const [meuId, setMeuId] = useState<number | null>(null);
+  const [meuNivel, setMeuNivel] = useState<string | null>(null);
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem('smunitur_admin');
-      if (raw) setMeuId(JSON.parse(raw).id);
+      if (raw) {
+        const a = JSON.parse(raw);
+        setMeuId(a.id);
+        setMeuNivel(a.nivel ?? null);
+      }
     } catch { /* ignore */ }
   }, []);
 
@@ -66,6 +71,21 @@ export default function Usuarios() {
       setUsuarios(prev => prev.map(x => x.id === u.id ? { ...x, ativo: !x.ativo } : x));
     } catch (e) { alert(extrairErro(e, 'Erro ao alterar status')); }
   };
+
+  // Gestão de usuários é exclusiva do super_admin (back e front).
+  if (meuNivel && meuNivel !== 'super_admin') {
+    return (
+      <div className="flex-1 flex items-center justify-center p-8">
+        <div className="text-center max-w-sm">
+          <ShieldCheck size={40} className="mx-auto mb-3 text-gray-300" />
+          <h1 className="text-lg font-bold text-gray-900">Acesso restrito</h1>
+          <p className="text-gray-500 text-sm mt-1">
+            Apenas super administradores podem gerenciar usuários.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1 p-4 sm:p-6 lg:p-8">

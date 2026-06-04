@@ -36,7 +36,7 @@ const navGroups = [
   {
     label: 'Sistema',
     items: [
-      { href: '/admin/usuarios', icon: Users, label: 'Usuários', nivel: ['super_admin', 'admin'] as string[] },
+      { href: '/admin/usuarios', icon: Users, label: 'Usuários', nivel: ['super_admin'] as string[] },
     ],
   },
 ];
