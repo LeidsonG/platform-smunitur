@@ -147,7 +147,7 @@ export default function FormularioOrcamento() {
           if (scrollToModelsRef.current) {
             scrollToModelsRef.current = false;
             setTimeout(() => {
-              document.getElementById('form-modelos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              document.getElementById('form-nav')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }, 150);
           }
           const modeloId = preselectModeloIdRef.current;
@@ -409,7 +409,7 @@ export default function FormularioOrcamento() {
               )}
 
               {/* ── Navegação ── */}
-              <div className="px-6 sm:px-8 pb-6 sm:pb-8 flex items-center gap-3">
+              <div id="form-nav" className="px-6 sm:px-8 pb-6 sm:pb-8 flex items-center gap-3" style={{ scrollMarginBottom: '24px' }}>
                 {step > 1 && (
                   <button type="button" onClick={voltar}
                     className="flex items-center gap-1.5 px-5 py-3 rounded-full text-sm font-semibold text-gray-500 border border-gray-200 hover:bg-gray-50 transition-all">
