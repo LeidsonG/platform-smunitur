@@ -6,19 +6,29 @@ import Reveal from './Reveal';
 
 const faqs = [
   {
+    pergunta: 'Quais produtos vocês confeccionam?',
+    resposta:
+      'Camisetas, jalecos, moletons e scrubs (pijamas cirúrgicos), todos personalizados. As camisetas têm opções de tecido como Dry Fit, Viscolycra, Malha Fria e Malha Piquê; os scrubs em Two Way e Gabardine.',
+  },
+  {
     pergunta: 'Qual é a quantidade mínima para pedido?',
     resposta:
-      'Aceitamos pedidos a partir de 1 peça para a maioria dos modelos. Para técnicas como silk screen, recomendamos pedidos acima de 50 unidades para melhor custo-benefício. Entre em contato para verificar a disponibilidade do seu pedido.',
+      'O pedido mínimo é de 10 peças. Quanto maior a quantidade solicitada, melhor o preço por unidade.',
+  },
+  {
+    pergunta: 'Quais tipos de personalização vocês oferecem?',
+    resposta:
+      'Trabalhamos com Silk Screen, DTF, Sublimação Total e Bordado. Acabamentos específicos (bolsos, etiquetas personalizadas, punhos, botões, entre outros) podem ser descritos no campo de observações do orçamento para avaliação.',
   },
   {
     pergunta: 'Como funciona o processo de orçamento?',
     resposta:
-      'É simples! Preencha o formulário de orçamento nesta página com os detalhes do seu pedido. Nossa equipe analisará e retornará com um orçamento personalizado via WhatsApp em até 24 horas úteis.',
+      'É simples! Preencha o formulário de orçamento nesta página com os detalhes do seu pedido. Nossa equipe analisará e retornará com um orçamento personalizado via WhatsApp.',
   },
   {
     pergunta: 'Qual é o prazo de produção?',
     resposta:
-      'O prazo varia conforme o tipo de modelo, técnica e quantidade. Em média, pedidos simples levam de 7 a 15 dias úteis após aprovação. Casos urgentes podem ser analisados — fale conosco.',
+      'O prazo é definido em conjunto com o cliente, variando conforme a quantidade e a complexidade do pedido. Fale com a gente para alinharmos a melhor data.',
   },
   {
     pergunta: 'Posso enviar minha arte/logo?',
@@ -26,9 +36,14 @@ const faqs = [
       'Sim! Você pode enviar sua arte ou logo no formulário de orçamento. Aceitamos arquivos em PNG, JPG ou PDF (prefira alta resolução). Nossa equipe avaliará a qualidade da arte para o processo escolhido.',
   },
   {
-    pergunta: 'Vocês atendem empresas e pessoa física?',
+    pergunta: 'Quais regiões vocês atendem?',
     resposta:
-      'Sim! Atendemos tanto pessoas físicas quanto jurídicas. Para empresas, emitimos nota fiscal e oferecemos condições especiais para pedidos recorrentes.',
+      'Atendemos São José do Rio Preto e toda a região. As condições de entrega são definidas conforme a localização e a necessidade do cliente no momento do orçamento.',
+  },
+  {
+    pergunta: 'Qual é o horário de atendimento?',
+    resposta:
+      'Atendemos das 08h às 19h.',
   },
   {
     pergunta: 'Como posso acompanhar meu pedido?',
@@ -38,7 +53,7 @@ const faqs = [
   {
     pergunta: 'Quais formas de pagamento são aceitas?',
     resposta:
-      'Aceitamos PIX, cartão de crédito ou débito, transferência bancária e dinheiro. Para empresas com pedidos recorrentes, trabalhamos também com boleto bancário. Consulte condições especiais ao solicitar seu orçamento.',
+      'Aceitamos PIX, cartão de débito e cartão de crédito. Consulte as condições ao solicitar seu orçamento.',
   },
 ];
 
