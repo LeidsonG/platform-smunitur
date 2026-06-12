@@ -12,9 +12,10 @@ export default function Hero() {
       {/* Background image com blur e escurecimento leve */}
       <div className="absolute inset-0">
         <Image
-          src="/background.png"
+          src="/background.jpg"
           alt=""
           fill
+          sizes="100vw"
           className="object-cover"
           style={{ filter: 'blur(2px) brightness(0.82)' }}
           priority
