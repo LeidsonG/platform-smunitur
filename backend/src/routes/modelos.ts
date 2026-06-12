@@ -101,6 +101,40 @@ router.put(
   }
 );
 
+// PUT /api/modelos/:id/tabela-medidas — admin sobe a imagem da tabela de medidas (protegido)
+router.put(
+  '/:id/tabela-medidas',
+  authMiddleware,
+  upload.single('tabela'),
+  validarMagicBytes,
+  processarImagens,
+  async (req: Request, res: Response) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ error: 'ID inválido' });
+    if (!req.file) return res.status(400).json({ error: 'Imagem obrigatória' });
+
+    const atual = await prisma.modelo.findUnique({ where: { id }, select: { tabelaMedidas: true } });
+    if (!atual) return res.status(404).json({ error: 'Modelo não encontrado' });
+
+    const modelo = await prisma.modelo.update({
+      where: { id },
+      data: { tabelaMedidas: `/uploads/${req.file.filename}` },
+    });
+    if (atual.tabelaMedidas) await apagarUpload(atual.tabelaMedidas);
+    return res.json({ modelo });
+  }
+);
+
+// DELETE /api/modelos/:id/tabela-medidas — remove a tabela de medidas (protegido)
+router.delete('/:id/tabela-medidas', authMiddleware, async (req: Request, res: Response) => {
+  const id = parseInt(req.params.id);
+  const atual = await prisma.modelo.findUnique({ where: { id }, select: { tabelaMedidas: true } });
+  if (!atual) return res.status(404).json({ error: 'Modelo não encontrado' });
+  if (atual.tabelaMedidas) await apagarUpload(atual.tabelaMedidas);
+  const modelo = await prisma.modelo.update({ where: { id }, data: { tabelaMedidas: null } });
+  return res.json({ modelo });
+});
+
 // PATCH /api/modelos/:id/toggle — ativa/desativa (protegido)
 router.patch('/:id/toggle', authMiddleware, async (req: Request, res: Response) => {
   const modelo = await prisma.modelo.findUnique({ where: { id: parseInt(req.params.id) } });
@@ -116,9 +150,10 @@ router.patch('/:id/toggle', authMiddleware, async (req: Request, res: Response) 
 // DELETE /api/modelos/:id (protegido)
 router.delete('/:id', authMiddleware, async (req: Request, res: Response) => {
   const id = parseInt(req.params.id);
-  const modelo = await prisma.modelo.findUnique({ where: { id }, select: { imagem: true } });
+  const modelo = await prisma.modelo.findUnique({ where: { id }, select: { imagem: true, tabelaMedidas: true } });
   await prisma.modelo.delete({ where: { id } });
   if (modelo?.imagem) await apagarUpload(modelo.imagem);
+  if (modelo?.tabelaMedidas) await apagarUpload(modelo.tabelaMedidas);
   return res.json({ ok: true });
 });
 

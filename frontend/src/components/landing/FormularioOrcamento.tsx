@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Shirt, Wind, FlaskConical, Package,
   Plus, Upload, Send, Loader2, X,
-  CheckCircle, Check, AlertCircle, ChevronRight, ChevronLeft,
+  CheckCircle, Check, AlertCircle, ChevronRight, ChevronLeft, Ruler,
 } from 'lucide-react';
 import api, { API_BASE } from '@/lib/api';
 import { gerarLinkWhatsApp, gerarLinkWhatsAppOutros } from '@/lib/whatsapp';
@@ -18,7 +18,7 @@ const TAMANHOS_PADRAO = ['PP', 'P', 'M', 'G', 'GG', 'XGG'];
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 interface Linha { id: number; nome: string; slug: string }
-interface Modelo { id: number; nome: string; descricao?: string; imagem?: string | null }
+interface Modelo { id: number; nome: string; descricao?: string; imagem?: string | null; tabelaMedidas?: string | null }
 interface Variacao { id: number; valor: string; imagem?: string | null }
 interface Especificacao { id: number; nome: string; obrigatorio: boolean; variacoes: Variacao[] }
 
@@ -604,7 +604,16 @@ function Etapa1({ linhas, catSelecionada, onSelectCat, modelos, modeloSelecionad
           enquanto a animação de entrada terminava. */}
       {especificacoes.length > 0 && (
         <div id="form-especificacoes" className="space-y-4 border-t border-gray-100 pt-4" style={{ scrollMarginTop: '80px' }}>
-          <p className="text-[11px] text-gray-400"><span className="text-red-500">*</span> Campo obrigatório</p>
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <p className="text-[11px] text-gray-400"><span className="text-red-500">*</span> Campo obrigatório</p>
+            {modeloSelecionado?.tabelaMedidas && (
+              <a href={`${API_BASE}${modeloSelecionado.tabelaMedidas}`} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors hover:bg-blue-50"
+                style={{ color: '#005ED5', borderColor: '#005ED5' }}>
+                <Ruler size={13} /> Ver tabela de medidas
+              </a>
+            )}
+          </div>
           {especificacoes.map(especificacao => (
             <div key={especificacao.id}>
               <p className="text-sm font-semibold text-gray-700 mb-2">

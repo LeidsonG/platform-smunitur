@@ -34,7 +34,7 @@ interface EspecificacaoModelo {
 }
 
 interface Modelo {
-  id: number; nome: string; descricao?: string; imagem?: string;
+  id: number; nome: string; descricao?: string; imagem?: string; tabelaMedidas?: string;
   ativo: boolean; linhaId: number; linha: Linha;
 }
 
@@ -71,6 +71,7 @@ export default function Modelos() {
   const [editando, setEditando] = useState<Modelo | null>(null);
   const [form, setForm] = useState({ nome: '', descricao: '', linha_id: '' });
   const [imagem, setImagem] = useState<File | null>(null);
+  const [tabela, setTabela] = useState<File | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [erroModal, setErroModal] = useState<string | null>(null);
 
@@ -136,13 +137,13 @@ export default function Modelos() {
   const abrirCriar = () => {
     setEditando(null);
     setForm({ nome: '', descricao: '', linha_id: linhas[0]?.id.toString() || '' });
-    setImagem(null); setErroModal(null); setModal('criar');
+    setImagem(null); setTabela(null); setErroModal(null); setModal('criar');
   };
 
   const abrirEditar = (p: Modelo) => {
     setEditando(p);
     setForm({ nome: p.nome, descricao: p.descricao || '', linha_id: String(p.linhaId) });
-    setImagem(null); setErroModal(null); setModal('editar');
+    setImagem(null); setTabela(null); setErroModal(null); setModal('editar');
   };
 
   const salvar = async () => {
@@ -157,6 +158,11 @@ export default function Modelos() {
         await api.post('/modelos', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
       } else if (editando) {
         await api.put(`/modelos/${editando.id}`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+        if (tabela) {
+          const fdT = new FormData();
+          fdT.append('tabela', tabela);
+          await api.put(`/modelos/${editando.id}/tabela-medidas`, fdT, { headers: { 'Content-Type': 'multipart/form-data' } });
+        }
       }
       setModal(null); await carregar();
     } catch (e) {
@@ -681,6 +687,21 @@ export default function Modelos() {
                 <input id="prod-img" type="file" accept="image/*" className="hidden"
                   onChange={e => setImagem(e.target.files?.[0] ?? null)} />
               </div>
+              {editando && (
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Tabela de medidas</label>
+                  <div className="border-2 border-dashed rounded-xl p-4 text-center cursor-pointer hover:border-blue-400 transition-colors"
+                    style={{ borderColor: tabela ? '#005ED5' : '#E5E7EB' }}
+                    onClick={() => document.getElementById('prod-tabela')?.click()}>
+                    <Upload size={20} className="mx-auto mb-1 text-gray-400" />
+                    <p className="text-xs text-gray-500">
+                      {tabela ? tabela.name : (editando?.tabelaMedidas ? 'Trocar tabela de medidas' : 'Clique para enviar a tabela')}
+                    </p>
+                  </div>
+                  <input id="prod-tabela" type="file" accept="image/*" className="hidden"
+                    onChange={e => setTabela(e.target.files?.[0] ?? null)} />
+                </div>
+              )}
               <button onClick={salvar} disabled={salvando || !form.nome || !form.linha_id}
                 className="w-full py-2.5 rounded-xl font-semibold text-white text-sm flex items-center justify-center gap-2 disabled:opacity-50 transition-all hover:scale-[1.02]"
                 style={{ background: '#005ED5' }}>

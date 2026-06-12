@@ -60,11 +60,13 @@ model Linha {
 model Modelo {
   id          Int      @id @default(autoincrement())
   linhaId     Int      @map("linha_id")
-  nome        String   @db.VarChar(150)
-  descricao   String?  @db.Text
-  imagem      String?  @db.VarChar(255)
-  ativo       Boolean  @default(true)
-  createdAt   DateTime @default(now()) @map("created_at")
+  nome          String   @db.VarChar(150)
+  descricao     String?  @db.Text
+  imagem        String?  @db.VarChar(255)
+  // Imagem da tabela de medidas (cm por tamanho). Varia por modelo/modelagem.
+  tabelaMedidas String?  @db.VarChar(255) @map("tabela_medidas")
+  ativo         Boolean  @default(true)
+  createdAt     DateTime @default(now()) @map("created_at")
 
   linha           Linha                  @relation(fields: [linhaId], references: [id])
   especificacoes  ModeloEspecificacao[]
