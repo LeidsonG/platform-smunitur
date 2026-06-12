@@ -1,14 +1,16 @@
 /**
  * Seed do catálogo REAL da SM Unitur (a partir do briefing + tabelas de medida).
  *
- * Estrutura de tamanho:
- *   - Camisetas → 3 modelos (Básica, Baby Look, Infantil), cada um com sua faixa
- *     própria de tamanhos (vinda das tabelas de medida).
- *   - Jalecos, Moletons, Scrubs → 1 modelo, tamanhos adultos PP–G4.
+ * Tamanho NÃO é especificação — é a composição do pedido (quantidade por tamanho,
+ * na Etapa 2 do orçamento). Cada modelo declara seus tamanhos disponíveis no
+ * campo `tamanhos`, que alimenta a grade de quantidade do formulário.
+ *
+ *   - Camisetas → 3 modelos (Básica, Baby Look, Infantil), cada um com sua faixa.
+ *   - Jalecos, Moletons, Scrubs → tamanhos adultos PP–G4.
  *
  * Uso:  npm run db:seed:real
  *
- * Idempotente (upsert por nome/slug). NÃO apaga dados — para trocar os dados de
+ * Idempotente (upsert por nome/slug). NÃO apaga dados — para trocar dados de
  * teste/demo pelo catálogo real, rode antes:  ./scripts/reset-test-data.sh
  *
  * Fotos, tabelas de medida (imagem) e cartela de cores entram depois pelo admin.
@@ -33,19 +35,18 @@ const LINHAS = [
   { nome: 'Scrubs', cor: '#7C3AED', icone: 'Stethoscope' },
 ];
 
-// Faixas de tamanho reutilizadas
-const TAM_BASICA = ['PP', 'P', 'M', 'G', 'GG', 'EG', 'G1', 'G2', 'G3'];
-const TAM_BABYLOOK = ['PP', 'P', 'M', 'G', 'GG', 'XG', 'G1'];
-const TAM_INFANTIL = ['T0', 'T1', 'T2', 'T4', 'T6', 'T8', 'T10', 'T12', 'T14'];
-const TAM_ADULTO = ['PP', 'P', 'M', 'G', 'GG', 'EG', 'G1', 'G2', 'G3', 'G4'];
+// Tamanhos disponíveis por modelo (campo `tamanhos`, separado por vírgula).
+const TAM_BASICA = 'PP,P,M,G,GG,EG,G1,G2,G3';
+const TAM_BABYLOOK = 'PP,P,M,G,GG,XG,G1';
+const TAM_INFANTIL = 'T0,T1,T2,T4,T6,T8,T10,T12,T14';
+const TAM_ADULTO = 'PP,P,M,G,GG,EG,G1,G2,G3,G4';
 
+// Especificações = características do produto (NÃO inclui tamanho).
 const ESPECIFICACOES = [
   { nome: 'Tecido', ordem: 1, variacoes: ['Dry Fit', 'Viscolycra', 'Malha Fria', 'Malha Piquê', 'Two Way', 'Gabardine'] },
   { nome: 'Gola', ordem: 2, variacoes: ['Gola V', 'Gola Polo', 'Gola Redonda'] },
   { nome: 'Opções de Moletom', ordem: 3, variacoes: ['Aberto com zíper', 'Com capuz', 'Sem capuz', 'Modelo Canguru'] },
   { nome: 'Personalização', ordem: 4, variacoes: ['Silk Screen', 'DTF', 'Sublimação Total', 'Bordado'] },
-  // Todos os tamanhos do catálogo. Cada modelo habilita só os seus (subset).
-  { nome: 'Tamanho', ordem: 5, variacoes: ['PP', 'P', 'M', 'G', 'GG', 'XG', 'EG', 'G1', 'G2', 'G3', 'G4', 'T0', 'T1', 'T2', 'T4', 'T6', 'T8', 'T10', 'T12', 'T14'] },
 ];
 
 const TECIDOS_CAMISETA = ['Dry Fit', 'Viscolycra', 'Malha Fria', 'Malha Piquê'];
@@ -54,39 +55,39 @@ const TECIDOS_CAMISETA = ['Dry Fit', 'Viscolycra', 'Malha Fria', 'Malha Piquê']
 //   - presente → habilita só essas variações
 //   - ausente  → habilita TODAS as variações da especificação
 type SpecRef = { nome: string; obrigatorio?: boolean; variacoes?: string[] };
-const MODELOS: { linha: string; nome: string; descricao: string; especificacoes: SpecRef[] }[] = [
+const MODELOS: { linha: string; nome: string; descricao: string; tamanhos: string; especificacoes: SpecRef[] }[] = [
   // ── Camisetas: 3 modelagens, cada uma com sua faixa de tamanho ──
   {
     linha: 'Camisetas',
     nome: 'Camiseta Básica',
     descricao: 'Camiseta de corte reto (tradicional), em diversos tecidos e golas.',
+    tamanhos: TAM_BASICA,
     especificacoes: [
       { nome: 'Tecido', obrigatorio: true, variacoes: TECIDOS_CAMISETA },
       { nome: 'Gola', obrigatorio: true },
       { nome: 'Personalização' },
-      { nome: 'Tamanho', obrigatorio: true, variacoes: TAM_BASICA },
     ],
   },
   {
     linha: 'Camisetas',
     nome: 'Camiseta Baby Look',
     descricao: 'Camiseta baby look (corte acinturado, feminino), em diversos tecidos e golas.',
+    tamanhos: TAM_BABYLOOK,
     especificacoes: [
       { nome: 'Tecido', obrigatorio: true, variacoes: TECIDOS_CAMISETA },
       { nome: 'Gola', obrigatorio: true },
       { nome: 'Personalização' },
-      { nome: 'Tamanho', obrigatorio: true, variacoes: TAM_BABYLOOK },
     ],
   },
   {
     linha: 'Camisetas',
     nome: 'Camiseta Infantil',
     descricao: 'Camiseta infantil, em diversos tecidos e golas.',
+    tamanhos: TAM_INFANTIL,
     especificacoes: [
       { nome: 'Tecido', obrigatorio: true, variacoes: TECIDOS_CAMISETA },
       { nome: 'Gola', obrigatorio: true },
       { nome: 'Personalização' },
-      { nome: 'Tamanho', obrigatorio: true, variacoes: TAM_INFANTIL },
     ],
   },
   // ── Demais linhas: tamanho adulto PP–G4 ──
@@ -94,29 +95,29 @@ const MODELOS: { linha: string; nome: string; descricao: string; especificacoes:
     linha: 'Jalecos',
     nome: 'Jaleco Personalizado',
     descricao: 'Jalecos personalizados com bordado, silk e demais técnicas.',
+    tamanhos: TAM_ADULTO,
     especificacoes: [
       { nome: 'Personalização' },
-      { nome: 'Tamanho', obrigatorio: true, variacoes: TAM_ADULTO },
     ],
   },
   {
     linha: 'Moletons',
     nome: 'Moletom Personalizado',
     descricao: 'Moletons personalizados: com ou sem capuz, canguru ou aberto com zíper.',
+    tamanhos: TAM_ADULTO,
     especificacoes: [
       { nome: 'Opções de Moletom', obrigatorio: true },
       { nome: 'Personalização' },
-      { nome: 'Tamanho', obrigatorio: true, variacoes: TAM_ADULTO },
     ],
   },
   {
     linha: 'Scrubs',
     nome: 'Scrub (Pijama Cirúrgico)',
     descricao: 'Pijamas cirúrgicos (scrubs) em Two Way e Gabardine, personalizados.',
+    tamanhos: TAM_ADULTO,
     especificacoes: [
       { nome: 'Tecido', obrigatorio: true, variacoes: ['Two Way', 'Gabardine'] },
       { nome: 'Personalização' },
-      { nome: 'Tamanho', obrigatorio: true, variacoes: TAM_ADULTO },
     ],
   },
 ];
@@ -159,15 +160,15 @@ async function main() {
   }
   console.log(`[seed-real] ${especMap.size} especificações.`);
 
-  // 3. Modelos + associações
+  // 3. Modelos (com tamanhos próprios) + associações de especificação
   for (const m of MODELOS) {
     const linhaId = linhaMap.get(m.linha);
     if (!linhaId) continue;
 
     const modelo = await prisma.modelo.upsert({
       where: { linhaId_nome: { linhaId, nome: m.nome } },
-      create: { linhaId, nome: m.nome, descricao: m.descricao },
-      update: { descricao: m.descricao, ativo: true },
+      create: { linhaId, nome: m.nome, descricao: m.descricao, tamanhos: m.tamanhos },
+      update: { descricao: m.descricao, tamanhos: m.tamanhos, ativo: true },
     });
 
     for (let i = 0; i < m.especificacoes.length; i++) {
@@ -194,7 +195,7 @@ async function main() {
       }
     }
   }
-  console.log(`[seed-real] ${MODELOS.length} modelos criados com especificações associadas.`);
+  console.log(`[seed-real] ${MODELOS.length} modelos criados (com tamanhos e especificações).`);
   console.log('[seed-real] Concluído. Suba fotos, tabelas de medida e a cartela de cores pelo admin.');
 }
 

@@ -65,6 +65,9 @@ model Modelo {
   imagem        String?  @db.VarChar(255)
   // Imagem da tabela de medidas (cm por tamanho). Varia por modelo/modelagem.
   tabelaMedidas String?  @db.VarChar(255) @map("tabela_medidas")
+  // Tamanhos disponíveis deste modelo (lista separada por vírgula, ex.:
+  // "PP,P,M,G,GG,EG,G1,G2,G3"). Alimenta a grade de quantidade do orçamento.
+  tamanhos      String?  @db.VarChar(255)
   ativo         Boolean  @default(true)
   createdAt     DateTime @default(now()) @map("created_at")
 

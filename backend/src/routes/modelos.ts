@@ -56,12 +56,12 @@ router.post(
     const errors = validationResult(req);
     if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
 
-    const { nome, descricao, linha_id } = req.body;
+    const { nome, descricao, linha_id, tamanhos } = req.body;
     const imagem = req.file ? `/uploads/${req.file.filename}` : null;
 
     try {
       const modelo = await prisma.modelo.create({
-        data: { nome, descricao: descricao || null, linhaId: parseInt(linha_id), imagem },
+        data: { nome, descricao: descricao || null, linhaId: parseInt(linha_id), imagem, tamanhos: tamanhos || null },
       });
       return res.status(201).json({ modelo });
     } catch (e) { return erroUnico(e, res); }
@@ -77,12 +77,13 @@ router.put(
   processarImagens,
   async (req: Request, res: Response) => {
     const id = parseInt(req.params.id);
-    const { nome, descricao, linha_id, ativo } = req.body;
+    const { nome, descricao, linha_id, ativo, tamanhos } = req.body;
     const data: Record<string, unknown> = {};
     if (nome) data.nome = nome;
     if (descricao !== undefined) data.descricao = descricao;
     if (linha_id) data.linhaId = parseInt(linha_id);
     if (ativo !== undefined) data.ativo = ativo === 'true' || ativo === true;
+    if (tamanhos !== undefined) data.tamanhos = tamanhos;
 
     // Se houver imagem nova, captura a antiga ANTES do update para apagar
     // depois — evita acúmulo de arquivos órfãos no disco.

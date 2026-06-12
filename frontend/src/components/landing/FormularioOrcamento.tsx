@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -18,7 +18,7 @@ const TAMANHOS_PADRAO = ['PP', 'P', 'M', 'G', 'GG', 'XGG'];
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 interface Linha { id: number; nome: string; slug: string }
-interface Modelo { id: number; nome: string; descricao?: string; imagem?: string | null; tabelaMedidas?: string | null }
+interface Modelo { id: number; nome: string; descricao?: string; imagem?: string | null; tabelaMedidas?: string | null; tamanhos?: string | null }
 interface Variacao { id: number; valor: string; imagem?: string | null }
 interface Especificacao { id: number; nome: string; obrigatorio: boolean; variacoes: Variacao[] }
 
@@ -383,6 +383,7 @@ export default function FormularioOrcamento() {
                         setValue={setValue}
                         imagemFiles={imagemFiles}
                         setImagemFiles={setImagemFiles}
+                        modeloSelecionado={modeloSelecionado}
                       />
                     )}
                     {step === 3 && (
@@ -604,16 +605,7 @@ function Etapa1({ linhas, catSelecionada, onSelectCat, modelos, modeloSelecionad
           enquanto a animação de entrada terminava. */}
       {especificacoes.length > 0 && (
         <div id="form-especificacoes" className="space-y-4 border-t border-gray-100 pt-4" style={{ scrollMarginTop: '80px' }}>
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <p className="text-[11px] text-gray-400"><span className="text-red-500">*</span> Campo obrigatório</p>
-            {modeloSelecionado?.tabelaMedidas && (
-              <a href={`${API_BASE}${modeloSelecionado.tabelaMedidas}`} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors hover:bg-blue-50"
-                style={{ color: '#005ED5', borderColor: '#005ED5' }}>
-                <Ruler size={13} /> Ver tabela de medidas
-              </a>
-            )}
-          </div>
+          <p className="text-[11px] text-gray-400"><span className="text-red-500">*</span> Campo obrigatório</p>
           {especificacoes.map(especificacao => (
             <div key={especificacao.id}>
               <p className="text-sm font-semibold text-gray-700 mb-2">
@@ -707,20 +699,28 @@ function Etapa1({ linhas, catSelecionada, onSelectCat, modelos, modeloSelecionad
 // o frontend deixou passar.
 const MAX_IMG = 10 * 1024 * 1024; // 10 MB
 
-function Etapa2({ setQuantidade, register, setValue, imagemFiles, setImagemFiles }:
+function Etapa2({ setQuantidade, register, setValue, imagemFiles, setImagemFiles, modeloSelecionado }:
 {
   setQuantidade: React.Dispatch<React.SetStateAction<number>>;
   register: ReturnType<typeof useForm<FormData>>['register'];
   setValue: ReturnType<typeof useForm<FormData>>['setValue'];
   imagemFiles: File[];
   setImagemFiles: React.Dispatch<React.SetStateAction<File[]>>;
+  modeloSelecionado: Modelo | null;
 }) {
+  // Tamanhos disponíveis vêm do modelo escolhido (campo `tamanhos`); fallback
+  // para a lista padrão se o modelo não tiver tamanhos cadastrados.
+  const tamanhosDisponiveis = useMemo(() => {
+    const arr = (modeloSelecionado?.tamanhos ?? '').split(',').map(s => s.trim()).filter(Boolean);
+    return arr.length > 0 ? arr : TAMANHOS_PADRAO;
+  }, [modeloSelecionado]);
+
   // tamQtd guarda a quantidade por tamanho. Um tamanho está "selecionado"
   // quando existe como chave (mesmo com qtd 0 enquanto o usuário digita).
   const [tamQtd, setTamQtd] = useState<Record<string, number>>({});
   const [imgErro, setImgErro] = useState('');
 
-  const tamanhosSelecionados = TAMANHOS_PADRAO.filter(t => tamQtd[t] !== undefined);
+  const tamanhosSelecionados = tamanhosDisponiveis.filter(t => tamQtd[t] !== undefined);
   const totalTam = tamanhosSelecionados.reduce((s, t) => s + (tamQtd[t] || 0), 0);
 
   const toggleTamanho = (tam: string) => {
@@ -743,14 +743,14 @@ function Etapa2({ setQuantidade, register, setValue, imagemFiles, setImagemFiles
   // Sincroniza tamanhos e quantidade total com o form sempre que muda.
   useEffect(() => {
     const partes: string[] = [];
-    TAMANHOS_PADRAO.forEach(t => {
+    tamanhosDisponiveis.forEach(t => {
       const q = tamQtd[t];
       if (q !== undefined && q > 0) partes.push(`${t}: ${q}`);
     });
     setValue('tamanhos', partes.join(', ') || '');
     setQuantidade(totalTam);
     setValue('quantidade', String(totalTam));
-  }, [tamQtd, totalTam, setValue, setQuantidade]);
+  }, [tamQtd, totalTam, setValue, setQuantidade, tamanhosDisponiveis]);
 
   const adicionarImagens = (files: FileList | null) => {
     if (!files) return;
@@ -782,14 +782,23 @@ function Etapa2({ setQuantidade, register, setValue, imagemFiles, setImagemFiles
 
       {/* Tamanhos: passo 1 = seleção, passo 2 = quantidade */}
       <div>
-        <p className="text-sm font-semibold text-gray-700 mb-1">
-          Quais tamanhos você precisa?
-        </p>
+        <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
+          <p className="text-sm font-semibold text-gray-700">
+            Quais tamanhos você precisa?
+          </p>
+          {modeloSelecionado?.tabelaMedidas && (
+            <a href={`${API_BASE}${modeloSelecionado.tabelaMedidas}`} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors hover:bg-blue-50"
+              style={{ color: '#005ED5', borderColor: '#005ED5' }}>
+              <Ruler size={13} /> Ver tabela de medidas
+            </a>
+          )}
+        </div>
         <p className="text-xs text-gray-400 mb-3">
           Toque para escolher — o campo de quantidade aparece em seguida.
         </p>
         <div className="flex flex-wrap gap-2">
-          {TAMANHOS_PADRAO.map(tam => {
+          {tamanhosDisponiveis.map(tam => {
             const ativo = tamQtd[tam] !== undefined;
             return (
               <button
