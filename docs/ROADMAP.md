@@ -6,7 +6,7 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 
 ---
 
-## R1 — Cliente como entidade própria
+## [ ] R1 — Cliente como entidade própria
 
 **Hoje**: cada orçamento copia `nome_cliente`, `email_cliente`, `telefone_cliente`, `cpf_cnpj`. Cliente recorrente recadastra tudo. Não há análise "top clientes".
 
@@ -25,7 +25,7 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 
 ---
 
-## R2 — Prazo de entrega no orçamento
+## [ ] R2 — Prazo de entrega no orçamento
 
 **Hoje**: orçamento tem `created_at`, mas nada sobre quando o cliente precisa receber. Fábrica não sabe priorizar.
 
@@ -44,7 +44,7 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 
 ---
 
-## R3 — Notificação automática ao mudar status
+## [ ] R3 — Notificação automática ao mudar status
 
 **Hoje**: cliente só descobre nova etapa se entrar em `/acompanhar/:numero`. Nada chega ativamente para ele.
 
@@ -65,7 +65,7 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 
 ---
 
-## R4 — FK forte de modelo/linha no orçamento
+## [ ] R4 — FK forte de modelo/linha no orçamento
 
 **Hoje**: `Orcamento.modeloDesejado` é VARCHAR sem FK. Cliente que escolheu "Outros" digita texto livre.
 
@@ -79,16 +79,14 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 
 ---
 
-## R5 — Anexar layout final + visualização pelo cliente ✅ ENTREGUE
+## [x] R5 — Anexar layout final + visualização pelo cliente
 
-Implementado na versão atual (abordagem semi-automática de 1 clique):
-- Campo `Orcamento.layoutFinal` no schema + rota `PUT /api/orcamentos/:id/layout-final`
-  (upload com validação de magic bytes + resize via sharp).
-- Em `/admin/orcamentos`, o admin sobe o layout e dispara um link `wa.me` pré-formatado.
-- Em `/#acompanhar`, o cliente visualiza o layout final aprovado pela equipe.
+- [x] Campo `Orcamento.layoutFinal` no schema
+- [x] Rota `PUT /api/orcamentos/:id/layout-final` (upload com validação de magic bytes + resize via sharp)
+- [x] Admin sobe o layout e dispara link `wa.me` pré-formatado em `/admin/orcamentos`
+- [x] Cliente visualiza o layout aprovado em `/#acompanhar`
 
-**Evoluções possíveis (não implementadas)**: múltiplos anexos por orçamento, suporte a
-PDF/AI, e botão de aprovar/rejeitar pelo próprio sistema (com mudança automática de status).
+**Evoluções possíveis**: múltiplos anexos por orçamento, suporte a PDF/AI, botão de aprovar/rejeitar pelo próprio sistema (com mudança automática de status).
 
 ---
 
@@ -120,6 +118,6 @@ PDF/AI, e botão de aprovar/rejeitar pelo próprio sistema (com mudança automá
 3. **R3** (notificação por e-mail) — alto valor para a experiência do cliente, esforço médio
 4. **R1** (Cliente como entidade) — grande mudança de modelo, deixar por último ou só fazer quando justificar pelo volume
 
-> **R5** (anexo de layout final) já foi entregue na versão atual — ver seção acima.
+> **R5** (anexo de layout final) já concluído — ver seção acima.
 
 Cada um cabe em uma branch separada e merge incremental — não precisa esperar tudo ficar pronto.
