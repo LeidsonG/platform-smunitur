@@ -5,18 +5,17 @@ Sistema web completo para a empresa **SM Unitur**, especializada em confecção 
 ## Documentação
 
 **Comece aqui:**
-- [`DEVELOPMENT.md`](DEVELOPMENT.md) — **setup passo a passo** do ambiente local (Docker + WSL2), fluxo de trabalho e convenções de commit
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — **setup passo a passo** do ambiente local (Docker + WSL2), fluxo de trabalho e convenções de commit
 
 **Referência técnica:**
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — visão arquitetural, modelo de dados, fluxos
 - [`docs/DOCKER.md`](docs/DOCKER.md) — referência completa de comandos Docker, volumes, performance WSL2
 
 **Operacional e roadmap:**
-1. [`docs/1-pre-production-checklist.md`](docs/1-pre-production-checklist.md) — itens obrigatórios antes de subir para o cliente
-2. [`docs/3-deploy-hostinger.md`](docs/3-deploy-hostinger.md) — deploy na Hostinger VPS (Node + PM2 + MySQL + Nginx, nativo)
-3. [`docs/4-roadmap.md`](docs/4-roadmap.md) — funcionalidades planejadas para depois da versão atual
+1. Deploy em VPS (Node + PM2 + MySQL + Nginx) — runbook operacional mantido no repositório privado
+2. [`docs/ROADMAP.md`](docs/ROADMAP.md) — funcionalidades planejadas para depois da versão atual
 
-> **Primeira vez no projeto?** Siga o [`DEVELOPMENT.md`](DEVELOPMENT.md) — cobre desde a instalação do WSL2 até o sistema rodando no browser.
+> **Primeira vez no projeto?** Siga o [`CONTRIBUTING.md`](CONTRIBUTING.md) — cobre desde a instalação do WSL2 até o sistema rodando no browser.
 
 ---
 
@@ -134,11 +133,9 @@ Isso permite criar "Gola" uma vez e reutilizar em Camiseta Polo, Camiseta Básic
 
 ## Integração WhatsApp
 
-- Número configurado em `frontend/src/components/landing/Footer.tsx` (constante `WHATSAPP_NUMBER`)
+- Número configurado em `frontend/src/lib/whatsapp.ts` (constante `WHATSAPP_NUMBER`)
 - Mensagem formatada com todos os dados do orçamento, incluindo especificações selecionadas
 - Link gerado via `https://wa.me/{numero}?text={mensagem_codificada}`
-
-> **Atenção:** o número atual é temporário para testes. Substituir antes de ir para produção.
 
 ---
 
@@ -164,8 +161,6 @@ Isso permite criar "Gola" uma vez e reutilizar em Camiseta Polo, Camiseta Básic
 
 ---
 
-## Pendências
+## Próximas Funcionalidades
 
-Veja [`docs/1-pre-production-checklist.md`](docs/1-pre-production-checklist.md) — checklist completo dos itens que precisam ser definidos antes de subir para o cliente (WhatsApp oficial, JWT_SECRET, senha do admin, domínio, etc).
-
-Para próximas funcionalidades (cliente como entidade, notificação por e-mail, FK forte de modelo/linha) veja [`docs/4-roadmap.md`](docs/4-roadmap.md).
+Para funcionalidades planejadas (cliente como entidade, notificação por e-mail, prazo de entrega no orçamento) veja [`docs/ROADMAP.md`](docs/ROADMAP.md).

@@ -1,6 +1,6 @@
 # Referência Docker + WSL2 — SM Unitur
 
-Referência avançada do ambiente Docker. Para o guia completo de primeiro setup (pré-requisitos, passo a passo, troubleshooting) veja o [`DEVELOPMENT.md`](../DEVELOPMENT.md).
+Referência avançada do ambiente Docker. Para o guia completo de primeiro setup (pré-requisitos, passo a passo, troubleshooting) veja o [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 ---
 
@@ -132,7 +132,7 @@ NEXT_PUBLIC_API_URL_PROD=https://SEU_DOMINIO.com.br/api
 ```
 
 > O deploy oficial é feito de forma nativa na VM (PM2 + Nginx), **não** com
-> Docker em produção. Veja [`3-deploy-hostinger.md`](3-deploy-hostinger.md).
+> Docker em produção. Veja [`DEPLOY.md`](DEPLOY.md).
 
 ---
 
