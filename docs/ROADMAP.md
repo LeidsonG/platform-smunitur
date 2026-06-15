@@ -44,7 +44,7 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 
 ---
 
-## R9 — Notificação automática ao mudar status
+## R3 — Notificação automática ao mudar status
 
 **Hoje**: cliente só descobre nova etapa se entrar em `/acompanhar/:numero`. Nada chega ativamente para ele.
 
@@ -65,7 +65,7 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 
 ---
 
-## R10 — FK forte de modelo/linha no orçamento
+## R4 — FK forte de modelo/linha no orçamento
 
 **Hoje**: `Orcamento.modeloDesejado` é VARCHAR sem FK. Cliente que escolheu "Outros" digita texto livre.
 
@@ -79,7 +79,7 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 
 ---
 
-## R11 — Anexar layout final + visualização pelo cliente ✅ ENTREGUE
+## R5 — Anexar layout final + visualização pelo cliente ✅ ENTREGUE
 
 Implementado na versão atual (abordagem semi-automática de 1 clique):
 - Campo `Orcamento.layoutFinal` no schema + rota `PUT /api/orcamentos/:id/layout-final`
@@ -92,16 +92,11 @@ PDF/AI, e botão de aprovar/rejeitar pelo próprio sistema (com mudança automá
 
 ---
 
-## Outras melhorias avaliadas e PULADAS por enquanto
+## Melhorias avaliadas e PULADAS por enquanto
 
 | ID | Item | Por que pular |
 |----|------|---------------|
-| R3 | Etapas granulares de produção (modelagem/corte/costura/...) | Cliente disse "preço final ou por peça quando terminar o orçamento" — etapas detalhadas não são necessárias |
-| R4 | Responsável por etapa de produção | Mesmo motivo de R3 |
-| R5 | Preço base por modelo + por variação | Cliente disse "preço apenas no fim do orçamento". O campo `Orcamento.valor` (já existente) cobre. |
-| R6 | Matriz estruturada de tamanhos no banco | Cliente já alterou para caixas com quantidade no front. String concatenada no banco é suficiente para o fluxo dele. |
-| R7 | Paleta de cores padronizada | Aguardando a fábrica enviar a paleta especial. Fica como sub-tarefa quando chegar. |
-| R8 | Notas internas separadas das do cliente | Cliente confirmou que não há equipe interna usando o admin para conversar entre si. |
+| R6 | Paleta de cores padronizada | Aguardando a fábrica enviar a paleta especial. Fica como sub-tarefa quando chegar. |
 
 ---
 
@@ -120,11 +115,11 @@ PDF/AI, e botão de aprovar/rejeitar pelo próprio sistema (com mudança automá
 
 ## Ordem sugerida quando começar essas funcionalidades
 
-1. **R10** (FK modelo/linha) — pequeno, abre caminho para métricas reais no dashboard
+1. **R4** (FK modelo/linha) — pequeno, abre caminho para métricas reais no dashboard
 2. **R2** (prazo de entrega) — alto valor para a operação, pequeno esforço
-3. **R9** (notificação por e-mail) — alto valor para a experiência do cliente, esforço médio
+3. **R3** (notificação por e-mail) — alto valor para a experiência do cliente, esforço médio
 4. **R1** (Cliente como entidade) — grande mudança de modelo, deixar por último ou só fazer quando justificar pelo volume
 
-> **R11** (anexo de layout final) já foi entregue na versão atual — ver seção acima.
+> **R5** (anexo de layout final) já foi entregue na versão atual — ver seção acima.
 
 Cada um cabe em uma branch separada e merge incremental — não precisa esperar tudo ficar pronto.
