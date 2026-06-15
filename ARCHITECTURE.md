@@ -232,6 +232,5 @@ Decisões registradas em [`docs/ROADMAP.md`](docs/ROADMAP.md):
 - Etapas granulares de produção (corte/costura/acabamento)
 - Notificação automática por e-mail/WhatsApp ao mudar status
 - FK forte de modelo/linha no orçamento
-- Anexar "layout final" para o cliente visualizar
 
 A versão atual foca em estabilidade, segurança e operação. Features de negócio adicionais entram em branches separadas após o lançamento e validação com o cliente real.
