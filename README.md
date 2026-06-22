@@ -165,3 +165,21 @@ Isso permite criar "Gola" uma vez e reutilizar em Camiseta Polo, Camiseta Básic
 ## Próximas Funcionalidades
 
 Para funcionalidades planejadas (cliente como entidade, notificação por e-mail, prazo de entrega no orçamento) veja [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+---
+
+## Portfólio público
+
+Este repositório é **privado** (contém dados reais da operação da SM Unitur). Existe uma versão pública e sanitizada dele, usada como peça de portfólio:
+
+**https://github.com/LeidsonG/platform-smunitur**
+
+A versão pública preserva o histórico real de commits, mas remove documentos internos/operacionais (runbook de deploy, mapa de arquivos, TCC) e substitui dados de contato reais (telefone, e-mail, endereço) por valores genéricos.
+
+**Como atualizar o portfólio** depois de mudanças neste repositório (branch `portfolio`):
+
+```bash
+./scripts/portfolio/publish.sh
+```
+
+O script clona a branch atual para um diretório temporário, aplica a sanitização (`scripts/portfolio/replace-rules.txt`) e os filtros de arquivo, e faz `push --force` para o repositório público. Nunca altera nada neste repositório — toda sanitização acontece só no clone temporário. Rodar de novo depois de qualquer atualização relevante mantém o portfólio em dia.
