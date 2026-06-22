@@ -5,6 +5,7 @@ Sistema web completo para a empresa **SM Unitur**, especializada em confecção 
 ## Documentação
 
 **Comece aqui:**
+- [`docs/CASE-STUDY.md`](docs/CASE-STUDY.md) — o problema real, a solução, decisões técnicas e resultados
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — **setup passo a passo** do ambiente local (Docker + WSL2), fluxo de trabalho e convenções de commit
 
 **Referência técnica:**
