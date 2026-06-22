@@ -6,7 +6,22 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 
 ---
 
-## [ ] R1 — Cliente como entidade própria
+## ✅ Já entregue
+
+### R5 — Anexar layout final + visualização pelo cliente
+
+- Campo `Orcamento.layoutFinal` no schema
+- Rota `PUT /api/orcamentos/:id/layout-final` (upload com validação de magic bytes + resize via sharp)
+- Admin sobe o layout e dispara link `wa.me` pré-formatado em `/admin/orcamentos`
+- Cliente visualiza o layout aprovado em `/#acompanhar`
+
+**Evoluções possíveis**: múltiplos anexos por orçamento, suporte a PDF/AI, botão de aprovar/rejeitar pelo próprio sistema (com mudança automática de status).
+
+---
+
+## 🔭 Planejado para próximas versões
+
+### R1 — Cliente como entidade própria
 
 **Hoje**: cada orçamento copia `nome_cliente`, `email_cliente`, `telefone_cliente`, `cpf_cnpj`. Cliente recorrente recadastra tudo. Não há análise "top clientes".
 
@@ -15,17 +30,17 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 **Decisões tomadas**: nenhuma — aguardar validação com cliente.
 
 **Perguntas para a SM Unitur**:
-- [ ] Há quantos clientes únicos hoje? (volume aproximado)
-- [ ] Cliente costuma fazer vários pedidos? Querem ver "histórico do cliente João"?
-- [ ] Identificador único preferido: e-mail, telefone ou CPF/CNPJ?
-- [ ] PJ é mais comum que PF? Querem campo separado de razão social?
-- [ ] LGPD: tem política de retenção de dados (deletar cliente inativo após X anos)?
+- Há quantos clientes únicos hoje? (volume aproximado)
+- Cliente costuma fazer vários pedidos? Querem ver "histórico do cliente João"?
+- Identificador único preferido: e-mail, telefone ou CPF/CNPJ?
+- PJ é mais comum que PF? Querem campo separado de razão social?
+- LGPD: tem política de retenção de dados (deletar cliente inativo após X anos)?
 
 **Tamanho estimado**: M (migration + form upsert + listagem básica)
 
 ---
 
-## [ ] R2 — Prazo de entrega no orçamento
+### R2 — Prazo de entrega no orçamento
 
 **Hoje**: orçamento tem `created_at`, mas nada sobre quando o cliente precisa receber. Fábrica não sabe priorizar.
 
@@ -36,15 +51,15 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 - Cor/badge no painel de produção indicando urgência
 
 **Perguntas para a SM Unitur**:
-- [ ] Prazo típico de produção (em dias úteis): camiseta básica? polo? jaleco? moletom?
-- [ ] Aceita pedido com prazo apertado (ex.: 5 dias)? Tem taxa de urgência?
-- [ ] Cliente costuma já chegar com data em mente, ou negocia depois?
+- Prazo típico de produção (em dias úteis): camiseta básica? polo? jaleco? moletom?
+- Aceita pedido com prazo apertado (ex.: 5 dias)? Tem taxa de urgência?
+- Cliente costuma já chegar com data em mente, ou negocia depois?
 
 **Tamanho estimado**: S
 
 ---
 
-## [ ] R3 — Notificação automática ao mudar status
+### R3 — Notificação automática ao mudar status
 
 **Hoje**: cliente só descobre nova etapa se entrar em `/acompanhar/:numero`. Nada chega ativamente para ele.
 
@@ -56,16 +71,16 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 - Configurar domínio da SM Unitur no Resend (DKIM/SPF) para entregabilidade.
 
 **Perguntas para a SM Unitur**:
-- [ ] Em quais status o cliente deve ser notificado? Todos ou só alguns?
-- [ ] Quem assina o e-mail (nome remetente)? Ex.: "SM Unitur — Atendimento"
-- [ ] Têm um e-mail corporativo no domínio (para `noreply@smunitur.com.br`)?
-- [ ] Preferem template visual elaborado ou mensagem simples em texto?
+- Em quais status o cliente deve ser notificado? Todos ou só alguns?
+- Quem assina o e-mail (nome remetente)? Ex.: "SM Unitur — Atendimento"
+- Têm um e-mail corporativo no domínio (para `noreply@smunitur.com.br`)?
+- Preferem template visual elaborado ou mensagem simples em texto?
 
 **Tamanho estimado**: M (integração Resend + 1 template + flag de configuração)
 
 ---
 
-## [ ] R4 — FK forte de modelo/linha no orçamento
+### R4 — FK forte de modelo/linha no orçamento
 
 **Hoje**: `Orcamento.modeloDesejado` é VARCHAR sem FK. Cliente que escolheu "Outros" digita texto livre.
 
@@ -76,17 +91,6 @@ A versão atual foca em estabilidade, segurança e operação. As próximas traz
 - Habilita estatísticas confiáveis no dashboard: "modelo mais pedido", "linha com mais demanda"
 
 **Tamanho estimado**: S (migration trivial + adaptação no form de criação + 1 gráfico extra no dashboard)
-
----
-
-## [x] R5 — Anexar layout final + visualização pelo cliente
-
-- [x] Campo `Orcamento.layoutFinal` no schema
-- [x] Rota `PUT /api/orcamentos/:id/layout-final` (upload com validação de magic bytes + resize via sharp)
-- [x] Admin sobe o layout e dispara link `wa.me` pré-formatado em `/admin/orcamentos`
-- [x] Cliente visualiza o layout aprovado em `/#acompanhar`
-
-**Evoluções possíveis**: múltiplos anexos por orçamento, suporte a PDF/AI, botão de aprovar/rejeitar pelo próprio sistema (com mudança automática de status).
 
 ---
 
